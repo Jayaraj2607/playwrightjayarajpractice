@@ -1,0 +1,47 @@
+<section>
+  <h2>Mouse & Keyboard Demo</h2>
+ 
+  <button id="leftClickBtn">Left Click Me</button>
+  <p id="leftClickMsg"></p>
+ 
+  <button id="rightClickBtn">Right Click Me</button>
+  <p id="rightClickMsg"></p>
+ 
+  <button id="doubleClickBtn">Double Click Me</button>
+  <p id="doubleClickMsg"></p>
+ 
+  <input id="keyboardInput" placeholder="Press Enter or Cmd+Enter" />
+  <p id="keyboardMsg"></p>
+</section>
+ 
+<script>
+  // Left click
+  document.getElementById("leftClickBtn").addEventListener("click", () => {
+    document.getElementById("leftClickMsg").textContent = "✅ Left button clicked!";
+  });
+ 
+  // Right click
+  document.getElementById("rightClickBtn").addEventListener("contextmenu", (e) => {
+    e.preventDefault(); // prevent browser context menu
+    document.getElementById("rightClickMsg").textContent = "✅ Right button clicked!";
+  });
+ 
+  // Double click
+  document.getElementById("doubleClickBtn").addEventListener("dblclick", () => {
+    document.getElementById("doubleClickMsg").textContent = "✅ Double button clicked!";
+  });
+ 
+  // Keyboard input (Enter or Cmd/Ctrl + Enter)
+  document.getElementById("keyboardInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      if (e.metaKey) {
+        document.getElementById("keyboardMsg").textContent = "⌘ + Enter pressed (Mac)";
+      } else if (e.ctrlKey) {
+        document.getElementById("keyboardMsg").textContent = "Ctrl + Enter pressed (Windows/Linux)";
+      } else {
+        document.getElementById("keyboardMsg").textContent = "Enter pressed!";
+      }
+    }
+  });
+</script>
+ 
